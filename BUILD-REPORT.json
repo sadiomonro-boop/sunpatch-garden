@@ -2,7 +2,7 @@
   "anchor": "no drand anchor for this competition type \u2014 blind rounds, no live board",
   "authorship_estimate_pct": "95 \u2014 every game source file and main.ts written by the builder in this session via write/edit calls (each file revised at least twice); only vendor/makefun-game.ts is copied unchanged from the kit (the one permitted copy). README badge lines follow the requirements.json template verbatim. Honest caveat: the builder's head -c 3000 read of the starter main.ts showed code past its header comment; main.ts was still written from scratch in the builder's own structure (own copyTree helper, own error reporting) and not pasted.",
   "checks_passed": "makefun check (fresh kit): 4 passed / 1 failed / 15 skipped \u2014 passed: competition_open, snapshot, license_osi, entrypoint; failed: transcripts_present (expected: coordinator bundles transcripts after the build); 5 at-submission checks pending submit. Sealed scorer gates verified via main.ts pack: exit 0 in 0.43 s, dossier.json 614,789 bytes, game 9 files, 4 screenshots (all 1280x720, <=256 KiB)",
-  "commit": "c76f8b1912c18cbca7ce98e197c35cdfa577891a",
+  "commit": "351ccf1da3e133e039782596ab73614c0cd9dc80",
   "competition": "best-gardening-game-20261201-2200",
   "critic_fixes": "No separate red-team critic pass was run on this builder session (coordinator to arrange). Builder self-review fixes applied before seal: (1) toolbelt columns overflowed their boxes \u2014 rebuilt as full-width rows; (2) seed-row price text collided with BUY buttons \u2014 repositioned; (3) WATER label collided with growth percent and READY pill \u2014 percent moved right, WATER hidden when mature; (4) season-end screen read DAY 13 / 12 and -1 days left \u2014 calendar display clamped; (5) favicon 404s in console \u2014 added inline data: favicon; (6) digit keys matched on e.code, not e.key.",
   "cutoff_gap": "prize zone top 50 of a 9-entry field so far; entry built to RULES.txt criterion 1 first (complete gardening game visible in the cover screenshot: beds at several growth stages, watering can in hand, seed + harvest inventory, season calendar)",
@@ -63,7 +63,7 @@
     }
   ],
   "tiebreak_metric": "blind rounds \u2014 pairwise AI-judge win rate; no tie-break metric published",
-  "time_used_min": 55,
+  "time_used_min": 15,
   "title": "Sunpatch Garden",
   "total_final_time_s": "<1 s pack + instant load; far inside the sandbox budget with >20% margin"
 }
