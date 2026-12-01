@@ -5,16 +5,16 @@
 let ctx = null;
 let muted = false;
 
+// The single mute switch. Every sound checks this flag before playing;
+// input.js and main.js call setMuted whenever the player toggles mute,
+// by button click or by the M key.
 export function setMuted(value) {
   muted = value;
 }
 
-export function isMuted() {
-  return muted;
-}
-
 // Lazily create the context on the first user gesture, so browsers that
-// block autoplay never throw.
+// block autoplay never throw. A context created while muted stays silent
+// because every tone/noise helper returns early while muted is true.
 function audioCtx() {
   if (ctx) return ctx;
   const AC = window.AudioContext || window.webkitAudioContext;

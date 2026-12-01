@@ -349,13 +349,13 @@ function drawTopBar(ctx, state) {
   text(ctx, `${SEASON.name.toUpperCase()}  ·  DAY ${shownDay} / ${SEASON.days}`, CALENDAR.x + 14, CALENDAR.y + 16, 15, INK, '800');
   const bonus = cropById(SEASON.bonusCropId);
   text(ctx, `★ Bonus: ${bonus.name} sells ×2`, CALENDAR.x + 14, CALENDAR.y + 48, 13, '#b3541e', '700');
-  // Day dots
+  // Day dots — 6 px radius so the calendar still reads at contact-sheet size.
   for (let d = 1; d <= SEASON.days; d++) {
-    const dx = CALENDAR.x + 268 + (d - 1) * 10;
+    const dx = CALENDAR.x + 268 + (d - 1) * 11;
     const dy = CALENDAR.y + 16;
     ctx.fillStyle = d < state.day ? '#8fbf7f' : d === shownDay ? '#ffb703' : '#e3d5b3';
     ctx.beginPath();
-    ctx.arc(dx, dy, 4.5, 0, Math.PI * 2);
+    ctx.arc(dx, dy, 6, 0, Math.PI * 2);
     ctx.fill();
   }
   text(ctx, `${daysLeft} days left`, CALENDAR.x + 268, CALENDAR.y + 48, 13, INK, '700');
@@ -449,12 +449,14 @@ function drawPanel(ctx, state, rects) {
   ctx.fill();
   text(ctx, value > 0 ? `SELL HARVEST  (+${value} coins)` : 'SELL HARVEST  (nothing to sell)', rects.sell.x + rects.sell.w / 2, rects.sell.y + 14, 13, '#fff', '800', 'center');
 
-  // End Day button
+  // End Day button — clamp the label like the calendar does, so the
+  // season-end screen never reads "END DAY 11" behind the modal.
   const ed = rects.endDay;
+  const shownDay = Math.min(state.day, SEASON.days);
   ctx.fillStyle = '#e07b39';
   roundRect(ctx, ed.x, ed.y, ed.w, ed.h, 10);
   ctx.fill();
-  text(ctx, `END DAY ${state.day}  →  (N)`, ed.x + ed.w / 2, ed.y + ed.h / 2, 18, '#fff', '800', 'center');
+  text(ctx, `END DAY ${shownDay}  →  (N)`, ed.x + ed.w / 2, ed.y + ed.h / 2, 18, '#fff', '800', 'center');
 
   // Pause / mute
   for (const [r, label] of [[rects.pause, state.mode === 'paused' ? '▶ RESUME' : '❚❚ PAUSE'], [rects.mute, state.muted ? '🔇 MUTED' : '🔊 SOUND']]) {
@@ -489,10 +491,12 @@ function drawCursorTool(ctx, state, mouse) {
   if (sel.kind === 'tool') drawToolIcon(ctx, sel.id, 0, 0, 1.3, '#5a4632');
   else drawSeedPacket(ctx, cropById(sel.id), 0, 0, 1.3);
   ctx.restore();
+  // Label ABOVE the tool, so it never collides with the bed's
+  // WATER / THIRSTY line drawn near the bottom of the plot below.
   const label = sel.kind === 'tool'
     ? TOOLS.find((t) => t.id === sel.id).name
     : `${cropById(sel.id).name} seeds`;
-  text(ctx, label, mouse.x, mouse.y + 34, 12, '#fff', '800', 'center');
+  text(ctx, label, mouse.x, mouse.y - 34, 12, '#fff', '800', 'center');
 }
 
 // ---- Overlays -------------------------------------------------------------

@@ -10,7 +10,7 @@ import {
 } from './state.js';
 import {
   playBuy, playClick, playCoin, playDayEnd, playError, playHarvest,
-  playPlant, playTill, playWater,
+  playPlant, playSeasonEnd, playTill, playWater, setMuted,
 } from './audio.js';
 
 // Short feedback shown in the hint bar / toast.
@@ -64,10 +64,12 @@ export function actOnPlot(state, col, row) {
 
 function doEndDay(state) {
   const summary = endDay(state);
-  playDayEnd();
   if (state.mode === MODES.SEASON_END) {
+    // The season is over: the longer season-end jingle, not the day one.
+    playSeasonEnd();
     say(state, 'The season has ended!', 4000);
   } else {
+    playDayEnd();
     say(state, `Day ${state.day - 1} done — ${summary.grown} crops grew, ${summary.matured} ripened.`, 4000);
   }
 }
@@ -113,6 +115,9 @@ export function handleClick(state, x, y) {
   if (!hit) return;
   if (hit.type === 'mute') {
     state.muted = !state.muted;
+    // Sync the audio module at once — the keydown path in main.js only
+    // syncs on key presses, so a mouse click alone never muted anything.
+    setMuted(state.muted);
     return;
   }
   if (hit.type === 'pause') {

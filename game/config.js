@@ -8,7 +8,7 @@ export const VIEW_H = 720;
 // ---- Season ---------------------------------------------------------------
 export const SEASON = {
   name: 'Sun Season',
-  days: 12,
+  days: 10,
   goalCoins: 150,
   // The crop the season rewards: its sell price doubles all season.
   bonusCropId: 'tomato',
@@ -48,8 +48,8 @@ export const CROPS = [
     name: 'Sun Tomato',
     short: 'TOMATO',
     days: 4,
-    seedCost: 8,
-    sell: 20,
+    seedCost: 16,
+    sell: 14,
     leaf: '#2e9e4f',
     fruit: '#ff5a3c',
     blurb: 'Season favourite — sells DOUBLE.',
@@ -99,7 +99,6 @@ export const WATER = {
   perWatering: 45, // moisture added by one watering
   dailyDry: 30, // moisture lost at the end of each day
   thirstyBelow: 35, // below this a planted bed shows "thirsty"
-  growthPerWateredDay: 1, // fraction of a full day's growth
 };
 
 // ---- Layout rectangles (canvas coordinates) -------------------------------

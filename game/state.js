@@ -19,7 +19,6 @@ export function makePlot() {
     cropId: null, // id of the planted crop, or null
     growth: 0, // 0..1, 1 = mature and ready to harvest
     moisture: 0, // 0..100
-    wateredToday: false,
   };
 }
 
@@ -96,7 +95,6 @@ export function plantSeed(state, plot, cropId) {
   state.seeds[cropId] -= 1;
   plot.cropId = cropId;
   plot.growth = 0;
-  plot.wateredToday = false;
   state.plantedCount += 1;
   return 'ok';
 }
@@ -106,7 +104,6 @@ export function waterPlot(state, plot) {
   if (!plot.cropId) return 'empty';
   if (plot.moisture >= 100) return 'soaked';
   plot.moisture = Math.min(100, plot.moisture + WATER.perWatering);
-  plot.wateredToday = true;
   state.wateredCount += 1;
   return 'ok';
 }
@@ -195,22 +192,20 @@ export function endDay(state) {
     }
     plot.moisture = Math.max(0, plot.moisture - WATER.dailyDry);
     if (plot.moisture === 0 && plot.cropId) summary.dried += 1;
-    plot.wateredToday = false;
   }
   state.day += 1;
   state.daySummary = summary;
   if (state.day > SEASON.days) {
+    // Season end: auto-sell whatever harvest is still sitting unsold, so
+    // the goal verdict and the final score judge the same number — a
+    // last-day harvest is never wasted for forgetting to click SELL.
+    sellAllHarvest(state);
     state.mode = MODES.SEASON_END;
     if (state.earned > state.best) state.best = state.earned;
   } else {
     state.mode = MODES.DAY_END;
   }
   return summary;
-}
-
-// Season score: coins earned selling, plus the value of unharvested stock.
-export function finalScore(state) {
-  return state.earned + harvestValue(state);
 }
 
 // Reset an existing state object in place, so the main loop keeps its

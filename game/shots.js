@@ -60,6 +60,9 @@ export function shotWatering(state) {
   setPlot(state, 1, 2, { tilled: true, cropId: 'radish', growth: 0.3, moisture: 25 });
   setPlot(state, 2, 2, { tilled: true, cropId: 'carrot', growth: 0.8, moisture: 60 });
   setPlot(state, 3, 2, { tilled: true, cropId: 'pumpkin', growth: 0.4, moisture: 45 });
+  // Cursor parked on the thirsty tomato bed (col 2, row 0): the can-in-hand
+  // halo sits over the crop and the tool label now draws ABOVE the icon,
+  // clear of the bed's THIRSTY line below it.
   state.cursor = { col: 2, row: 0 };
   state.message = 'Watered! This crop will grow tonight.';
   state.messageUntil = Number.MAX_SAFE_INTEGER;
@@ -93,17 +96,21 @@ export function shotHarvest(state) {
 }
 
 // Season end: the final summary with the goal beaten.
+// Staged numbers follow the auto-sell rule: at season end any unsold
+// harvest is sold into earned, so the harvest bins are empty, earned
+// already includes their value (168 + 6 + 12 = 186), and the final
+// score agrees with the verdict.
 export function shotSeasonEnd(state) {
   resetInto(state);
   state.mode = MODES.SEASON_END;
-  state.day = 13;
+  state.day = 11;
   state.coins = 142;
-  state.earned = 168;
+  state.earned = 186;
   state.harvestedCount = 21;
   state.plantedCount = 24;
   state.wateredCount = 38;
-  state.soldCount = 19;
-  state.harvest = { radish: 1, carrot: 1, tomato: 0, pumpkin: 0 };
+  state.soldCount = 21;
+  state.harvest = { radish: 0, carrot: 0, tomato: 0, pumpkin: 0 };
   // A lived-in garden behind the dimmed overlay.
   setPlot(state, 0, 0, { tilled: true, cropId: 'radish', growth: 1, moisture: 40 });
   setPlot(state, 1, 0, { tilled: true, cropId: 'carrot', growth: 1, moisture: 45 });
