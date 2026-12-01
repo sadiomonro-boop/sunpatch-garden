@@ -1,0 +1,27 @@
+/* Sunpatch Garden — page chrome around the canvas. One job: centre the
+   1280x720 board on a garden-green page and keep it readable. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #1e3d24;
+  font-family: Trebuchet MS, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#stage { max-width: 1280px; width: 100%; padding: 12px; }
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+#fallback {
+  color: #cfe8c9;
+  font-size: 14px;
+  text-align: center;
+  margin: 10px 0 0;
+}
