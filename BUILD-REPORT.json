@@ -1,13 +1,13 @@
 {
   "anchor": "no drand anchor for this competition type \u2014 blind rounds, no live board",
-  "authorship_estimate_pct": "95 \u2014 every game source file and main.ts written by the builder in this session via write/edit calls (each file revised at least twice); only vendor/makefun-game.ts is copied unchanged from the kit (the one permitted copy). README badge lines follow the requirements.json template verbatim. Honest caveat: the builder's head -c 3000 read of the starter main.ts showed code past its header comment; main.ts was still written from scratch in the builder's own structure (own copyTree helper, own error reporting) and not pasted.",
-  "checks_passed": "makefun check (fresh kit): 4 passed / 1 failed / 15 skipped \u2014 passed: competition_open, snapshot, license_osi, entrypoint; failed: transcripts_present (expected: coordinator bundles transcripts after the build); 5 at-submission checks pending submit. Sealed scorer gates verified via main.ts pack: exit 0 in 0.43 s, dossier.json 614,789 bytes, game 9 files, 4 screenshots (all 1280x720, <=256 KiB)",
-  "commit": "351ccf1da3e133e039782596ab73614c0cd9dc80",
+  "authorship_estimate_pct": "95 \u2014 every game source file and main.ts written by the builder in this session via write/edit calls (each file revised at least twice); only vendor/makefun-game.ts is copied unchanged from the kit (the one permitted copy). README badge lines follow the requirements.json template verbatim. Honest caveat: the builder's head -c 3000 read of the starter main.ts showed code past its header comment; main.ts was still written from scratch in the builder's own structure (own copyTree helper, own error reporting) and not pasted. Fixer (commit 01a04ba, ~13 min): all 6 critic fixes plus the nice-to-haves written by the fixer in its own session via edit calls; no code copied in; the greedy-bot sim and Playwright scripts live outside the repo in /tmp.",
+  "checks_passed": "makefun check (fresh kit): 4 passed / 1 failed / 15 skipped \u2014 passed: competition_open, snapshot, license_osi, entrypoint; failed: transcripts_present (expected: coordinator bundles transcripts after the build); 5 at-submission checks pending submit. Sealed scorer gates verified via main.ts pack: exit 0 in 0.34 s, dossier.json 718,310 bytes, game 9 files, 4 screenshots (all 1280x720, <=256 KiB). Playwright play-test after fixes: 24/24 checks passed, 0 console errors.",
+  "commit": "01a04bac056b1fcb8ca289fb05efdaf9d2ef2530",
   "competition": "best-gardening-game-20261201-2200",
-  "critic_fixes": "No separate red-team critic pass was run on this builder session (coordinator to arrange). Builder self-review fixes applied before seal: (1) toolbelt columns overflowed their boxes \u2014 rebuilt as full-width rows; (2) seed-row price text collided with BUY buttons \u2014 repositioned; (3) WATER label collided with growth percent and READY pill \u2014 percent moved right, WATER hidden when mature; (4) season-end screen read DAY 13 / 12 and -1 days left \u2014 calendar display clamped; (5) favicon 404s in console \u2014 added inline data: favicon; (6) digit keys matched on e.code, not e.key.",
+  "critic_fixes": "Red-team critic pass (coordinator-arranged, 6 SHOULD-FIX items, all 6 fixed by the fixer in session 01a04ba): (1) season-end screen showed END DAY 13 behind the modal — render.js drawPanel now clamps the label to SEASON.days (END DAY 10), verified in re-shot screenshot 4; (2) Watering Can cursor label collided with the bed WATER/THIRSTY text — render.js drawCursorTool now draws the label ABOVE the icon (mouse.y - 34), verified in re-shot screenshots 1 and 2; (3) SOUND/MUTE button did not mute audio — input.js handleClick mute branch now calls setMuted(state.muted), browser-verified with an AudioContext probe (0 oscillators/buffers while muted, sound resumes after unmuting); (4) season bonus crop dominated (greedy bot: goal day 5, 802 earned) — config.js Sun Tomato seed 8c to 16c, sell 20c to 14c (bonus sale 28c), season 12 to 10 days; greedy-bot re-run on the fixed modules: goal day 7, final 236 earned, tomato profit 3.0c/bed-day vs pumpkin 4.0, carrot 2.3, radish 1.5 — a real plant-now vs season-reward choice; (5) unsold harvest did not count toward the goal — state.js endDay now auto-sells remaining harvest at season end before setting the mode, so verdict and final score agree (browser-verified: earned 6 to 12 at season end, harvest emptied); (6) BUILD-REPORT.json commit was stale (351ccf1 vs HEAD c8782b5) — now names the fixer commit 01a04ba; README footer dropped the unverified ref=sadiocrypto parameter (plain make.fun link, same as the proven arcade entry). Nice-to-haves also done: playSeasonEnd wired in input.js doEndDay; calendar day dots enlarged to 6 px radius (spacing 11 px, verified in re-shot cover); dead code deleted after grep-verified non-use: audio.js isMuted, state.js finalScore and plot.wateredToday, config.js WATER.growthPerWateredDay. Builder self-review fixes (pre-seal): (1) toolbelt columns overflowed their boxes — rebuilt as full-width rows; (2) seed-row price text collided with BUY buttons — repositioned; (3) WATER label collided with growth percent and READY pill — percent moved right, WATER hidden when mature; (4) season-end screen read DAY 13 / 12 and -1 days left — calendar display clamped; (5) favicon 404s in console — added inline data: favicon; (6) digit keys matched on e.code, not e.key.",
   "cutoff_gap": "prize zone top 50 of a 9-entry field so far; entry built to RULES.txt criterion 1 first (complete gardening game visible in the cover screenshot: beds at several growth stages, watering can in hand, seed + harvest inventory, season calendar)",
   "dev_rank": "blind \u2014 no board",
-  "dev_score": "blind rounds \u2014 no live dev board; local evidence: makefun check 4 passed / 1 failed (transcripts_present, expected before coordinator bundles transcripts) / 15 skipped, 0 console errors in real-browser play-test, 17/17 mechanics verified",
+  "dev_score": "blind rounds \u2014 no live dev board; local evidence: makefun check 4 passed / 1 failed (transcripts_present, expected before coordinator bundles transcripts) / 15 skipped, 0 console errors in real-browser play-test, 24/24 mechanics verified after fixes, greedy-bot rebalance check: goal day 7, final 236 earned (was day 5, 802 before the fix)",
   "fixes_from_playtest": [
     "Toolbelt column layout overflowed: tool names and verbs were cut off \u2014 rebuilt as full-width rows (icon + name + verb + key), verified in re-shot cover",
     "Seed-row '2d \u00b7 6c' info text ran under the BUY button \u2014 moved count/info left and BUY button to x=1148, verified in re-shot cover",
@@ -16,7 +16,7 @@
     "Two favicon 404 console errors on every page load \u2014 added an inline data: SVG favicon; play-test re-run shows 0 console errors",
     "Cursor tool (watering can) parked over a crop hid its growth text \u2014 cover cursor moved to the empty tilled bed; harvest cursor likewise"
   ],
-  "game": "Sunpatch Garden \u2014 original 12-day season gardening game. Till 12 beds, sow 4 original crops (Ruby Radish 2d, Amber Carrot 3d, Sun Tomato 4d season bonus x2, Moon Pumpkin 5d), water to grow (crops grow only on watered days; moisture and soil carry between days), harvest ripe crops, sell for coins, buy more seeds, earn 150 coins before Day 12 ends. States: title, playing, paused, day-end summary, season-end with final score + restart. Keyboard 1-7 tools/seeds, arrows/WASD cursor, Space act, N end day, P pause, M mute. Synthesised WebAudio sounds with mute. No network requests, no assets, plain ES modules split by job: config, state, audio, input, render, shots, main.",
+  "game": "Sunpatch Garden \u2014 original 10-day season gardening game. Till 12 beds, sow 4 original crops (Ruby Radish 2d, Amber Carrot 3d, Sun Tomato 4d season bonus x2: 16c seed, sells 28c, Moon Pumpkin 5d), water to grow (crops grow only on watered days; moisture and soil carry between days), harvest ripe crops, sell for coins, buy more seeds, earn 150 coins before Day 10 ends. States: title, playing, paused, day-end summary, season-end with final score + restart. Keyboard 1-7 tools/seeds, arrows/WASD cursor, Space act, N end day, P pause, M mute. Synthesised WebAudio sounds with mute. No network requests, no assets, plain ES modules split by job: config, state, audio, input, render, shots, main.",
   "lessons_cited": [
     "For judged bounties, structure wins. News winners are ranked lists of sourced stories with figures, most consequential first, iterated several times. Read the judge criteria in RULES.txt and build to them.",
     "Builder gates kill entries even when the recording is clean: thinking_reproduces >=30% authored (target >=50%), max 40% unwritten; transcripts_witnessed needs total parent silence (see BUILDER-BRIEF).",
@@ -24,46 +24,50 @@
   ],
   "per_trial_latency_ms": "main.ts packs in ~425 ms wall locally; game loads instantly from static files",
   "play_test": {
-    "audio": "WebAudio synth only, no audio files; mute toggles with KeyM (code path, not browser-verified)",
-    "buy": "clicked BUY on Sun Tomato row: tomato seeds 0 -> 1, coins 36 -> 28",
+    "audio": "WebAudio synth only, no audio files; mute toggles with KeyM and with the SOUND/MUTE button (browser-verified after the fix: AudioContext probe shows 0 oscillators/buffers while muted, sound resumes after unmuting)",
+    "buy_tomato_16c": "clicked BUY on Sun Tomato row after the rebalance: tomato seeds 0 -> 1, coins 30 -> 14 (new 16c price)",
+    "mute_button": "clicked SOUND button: muted false -> true, label SOUND -> MUTED, and the audio module flag syncs (0 sound nodes while muted); clicked again: muted false, sound resumes",
+    "rebalance_bot": "greedy bot (till all, plant tomato whenever affordable else radish, water daily, harvest + sell daily) on the fixed modules: goal 150 reached day 7, final earned 236 (before the fix: day 5, 802); tomato profit 3.0c/bed-day vs pumpkin 4.0, carrot 2.3, radish 1.5",
+    "season_end_autosell": "harvested a radish and left it unsold, ended days to season end: mode seasonend, day 11, earned 6 -> 12 (unsold radish auto-sold), harvest all 0, final score equals earned; KeyR restarts to day 1, coins 30",
+    "buy": "clicked BUY on Sun Tomato row: tomato seeds 0 -> 1, coins 30 -> 14 (16c after the rebalance)",
     "console_errors": 0,
     "day_end": "KeyN: mode dayend, day 1 -> 2, radish growth 0 -> 0.5 after one watered day",
-    "game_over_restart": "ended days to day 13: mode seasonend, earned 6; KeyR restarts with mode playing, day 1, coins 30",
+    "game_over_restart": "ended days to day 11 (10-day season): mode seasonend, earned 12 after the season-end auto-sell; KeyR restarts with mode playing, day 1, coins 30",
     "harvest": "hand + Space on mature radish: harvest.radish 0 -> 1, plot crop cleared",
     "mature": "second watered day: radish growth 0.5 -> 1.0 (mature)",
     "pause_resume": "KeyP toggles paused/playing, state frozen while paused",
     "plant": "key 4 + Space on tilled bed: crop radish, seeds 4 -> 3",
-    "sell": "KeyX: sold 1 radish for 6 coins, coins 30 -> 36, earned 0 -> 6",
+    "sell": "KeyX: sold 1 radish for 6 coins, coins 14 -> 20, earned 0 -> 6",
     "start_title": "title screen renders; Enter starts the game",
     "till": "hoe + Space on untilled bed: tilled true, moisture 20",
     "water": "can + Space: moisture 20 -> 65"
   },
   "pre_build_research": "No prior edition of THIS competition exists. Judging is lexicographic per RULES.txt: (1) screenshots show a complete gardening game \u2014 beds at several growth stages, watering can in hand, seed + harvest inventory, season calendar; (2) fun/depth \u2014 crops on different schedules, water/soil carrying between days, a real plant-now vs season-reward choice; (3) feel/polish \u2014 instant answers, clean day end, visible growth between screenshots; (4) look/originality \u2014 original names/art/sounds only; (5) source structure \u2014 files split by job, named for what they do. Method lessons from the 2 Dec arcade entry: frozen staged screenshots, e.code keymap, play-test checklist. Escrow $100 verified, quota can_submit=true with 10/10 left (coordinator brief, verified 2 Dec ~05:10 WIB). Field so far: 9 entries.",
-  "red_team_items": "0 critic items \u2014 no separate red-team critic pass was run in this builder session; coordinator to arrange. 6 builder self-review fixes applied (see critic_fixes).",
+  "red_team_items": "6 critic items, 6 fixed by the fixer (commit 01a04ba): (1) END DAY 13 label behind season-end modal; (2) Watering Can cursor label colliding with bed WATER/THIRSTY text; (3) SOUND/MUTE button not muting audio; (4) season bonus crop dominating (greedy bot 4x over goal); (5) unsold harvest not counting toward the goal; (6) stale BUILD-REPORT.json commit + unverified ref=sadiocrypto in README footer. Nice-to-haves done: playSeasonEnd wired, calendar dots enlarged, dead code deleted (isMuted, finalScore, WATER.growthPerWateredDay, plot.wateredToday). Nothing left out.",
   "screenshots": [
     {
-      "bytes": 116604,
+      "bytes": 137814,
       "file": "1-cover-garden.jpg",
-      "scene": "Day 6, beds at seed/sprout/growing/mature stages, watering can in hand over the empty tilled bed, seed inventory 3/2/1/1, harvest inventory 2/1/0/0, Sun Season calendar Day 6/12 with 6 days left and tomato bonus, coins 47, earned 62/150"
+      "scene": "Day 6 of 10, beds at seed/sprout/growing/mature stages, watering can in hand over the empty tilled bed with its label above the icon, seed inventory 3/2/1/1, harvest inventory 2/1/0/0, Sun Season calendar Day 6/10 with 4 days left and tomato bonus (enlarged day dots), coins 47, earned 62/150"
     },
     {
-      "bytes": 112269,
+      "bytes": 132746,
       "file": "2-watering.jpg",
-      "scene": "Day 3, watering can in hand over a thirsty tomato bed (moisture 15, orange bar), toast 'Watered! This crop will grow tonight.', beds at several stages"
+      "scene": "Day 3 of 10, watering can in hand over a thirsty tomato bed (moisture 15, orange bar) with its label above the icon, clear of the THIRSTY line, toast 'Watered! This crop will grow tonight.', beds at several stages"
     },
     {
-      "bytes": 119321,
+      "bytes": 141091,
       "file": "3-harvest.jpg",
-      "scene": "Day 9, harvest hand in hand, 5 READY beds, harvest inventory full (4/3/2/1), SELL HARVEST +172 coins, earned 118/150"
+      "scene": "Day 9 of 10, harvest hand in hand, 5 READY beds, harvest inventory full (4/3/2/1), SELL HARVEST +148 coins (tomato now 28c with bonus), earned 118/150"
     },
     {
-      "bytes": 69540,
+      "bytes": 82873,
       "file": "4-season-end.jpg",
-      "scene": "SEASON COMPLETE! 168/150 goal beaten, final score 186, 21 harvested, 24 planted, 38 watered, PLAY AGAIN button, lived-in garden behind the overlay"
+      "scene": "SEASON COMPLETE! 186/150 goal beaten, final score 186 (verdict and score agree after season-end auto-sell), 21 harvested, 24 planted, 38 watered, 21 sold, END DAY 10 behind the modal, PLAY AGAIN button, lived-in garden behind the overlay"
     }
   ],
   "tiebreak_metric": "blind rounds \u2014 pairwise AI-judge win rate; no tie-break metric published",
-  "time_used_min": 15,
+  "time_used_min": 28,
   "title": "Sunpatch Garden",
-  "total_final_time_s": "<1 s pack + instant load; far inside the sandbox budget with >20% margin"
+  "total_final_time_s": "0.34 s pack + instant load; far inside the sandbox budget with >20% margin"
 }
